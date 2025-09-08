@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges & Leaderboard - Agilisium GenAI Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="challenges.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Agilisium GenAI Hub" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>Agilisium</h1>
+                        <p class="subtitle">GenAI Hub</p>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="analyzer.html" class="nav-link">Analyzer</a>
+                <a href="challenges.html" class="nav-link active" aria-current="page">Challenges</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="challenges-main">
+        <div class="challenges-header">
+            <div class="container">
+                <h1>Research Challenges & Collaboration</h1>
+                <p>Join pathology challenges, compete with peers, and advance cancer research together.</p>
+            </div>
+        </div>
+        <div class="container">
+
+            <div class="challenges-layout">
+                <!-- Left Column: Challenges -->
+                <div class="challenges-column">
+                    <div class="challenges-controls">
+                        <h2>Active Challenges</h2>
+                        <div class="filter-controls">
+                            <button class="filter-toggle" id="enrollmentFilter" aria-pressed="false">
+                                Show My Enrollments Only
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="challenges-grid" id="challengesGrid">
+                        <!-- Challenges will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Leaderboard -->
+                <div class="leaderboard-column">
+                    <div class="leaderboard-section">
+                        <h2>Global Leaderboard</h2>
+                        <div class="leaderboard-table">
+                            <div class="table-header">
+                                <div class="rank-col">Rank</div>
+                                <div class="name-col">Name</div>
+                                <div class="expertise-col">Domain</div>
+                                <div class="solved-col">Solved</div>
+                            </div>
+                            <div class="table-body" id="leaderboardBody">
+                                <!-- Leaderboard entries will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Connect Modal -->
+    <div class="modal" id="connectModal" role="dialog" aria-labelledby="connectModalTitle" aria-hidden="true">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="connectModalTitle">Find Collaborators</h2>
+                <button class="modal-close" id="closeConnectModal" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="challenge-info" id="selectedChallengeInfo">
+                    <!-- Challenge info will be populated by JavaScript -->
+                </div>
+                
+                <h3>Suggested Collaborators</h3>
+                <div class="collaborators-grid" id="collaboratorsGrid">
+                    <!-- Collaborators will be populated by JavaScript -->
+                </div>
+
+                <div class="message-section">
+                    <h3>Send Connection Request</h3>
+                    <form id="connectForm">
+                        <div class="form-group">
+                            <label for="recipientSelect">To:</label>
+                            <select id="recipientSelect" required>
+                                <option value="">Select a collaborator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="connectionMessage">Message:</label>
+                            <textarea id="connectionMessage" required placeholder="Hi there! I'm enrolling in this challenge..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelConnect">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Send Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Drawer -->
+    <div class="drawer" id="profileDrawer" role="dialog" aria-labelledby="drawerTitle" aria-hidden="true">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2 id="drawerTitle">Profile</h2>
+                <button class="drawer-close" id="closeDrawer" aria-label="Close profile">×</button>
+            </div>
+            <div class="drawer-body" id="drawerBody">
+                <!-- Profile content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+    <script src="challenges.js"></script>
+</body>
+</html>

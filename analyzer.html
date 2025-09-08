@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathology Analyzer - Agilisium GenAI Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="analyzer.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Agilisium GenAI Hub" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>Agilisium</h1>
+                        <p class="subtitle">GenAI Hub</p>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="analyzer.html" class="nav-link active" aria-current="page">Analyzer</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="analyzer-main">
+        <div class="analyzer-header">
+            <div class="container">
+                <h1>Pathology Analyzer</h1>
+            </div>
+        </div>
+        <div class="container">
+            <!-- Warning Banner -->
+            <div class="warning-banner" role="alert">
+                <strong>⚠️ Important:</strong> Upload de-identified images only. Remove all patient information before analysis.
+            </div>
+
+            <!-- Upload Interface -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload pathology image">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h2>Drop your pathology image here</h2>
+                        <p>or click to browse files</p>
+                        <div class="supported-formats">Supports: .jpg, .png, .tiff</div>
+                    </div>
+                    <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.tiff" aria-label="Select pathology image file">
+                </div>
+
+                <div class="file-preview" id="filePreview" style="display: none;">
+                    <div class="preview-info">
+                        <div class="file-icon">🖼️</div>
+                        <div class="file-details">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                        <button class="btn btn-danger remove-file" id="removeFile" aria-label="Remove selected file">×</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary analyze-btn" id="analyzeBtn" disabled>
+                    Analyze Image
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <h2>Analyzing your pathology image...</h2>
+                    <p>This may take a few moments while our AI processes the image.</p>
+                    <div class="progress-steps">
+                        <div class="progress-step active" id="step1">Image preprocessing</div>
+                        <div class="progress-step" id="step2">Feature extraction</div>
+                        <div class="progress-step" id="step3">Classification</div>
+                        <div class="progress-step" id="step4">Trial matching</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Layout -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h1>Analysis Complete</h1>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="saveCase">Save Case</button>
+                        <button class="btn btn-outline" id="createChallenge">Create Challenge</button>
+                        <button class="btn btn-outline" id="analyzeAnother">Analyze Another</button>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Left Panel - Image -->
+                    <div class="image-panel">
+                        <div class="image-container">
+                            <img id="analyzedImage" alt="Analyzed pathology image" />
+                            <canvas id="heatmapOverlay"></canvas>
+                        </div>
+                        <div class="image-controls">
+                            <div class="control-group">
+                                <label for="heatmapToggle">Show Heatmap</label>
+                                <input type="checkbox" id="heatmapToggle" checked>
+                            </div>
+                            <div class="control-group">
+                                <label for="opacitySlider">Overlay Opacity</label>
+                                <input type="range" id="opacitySlider" min="0" max="100" value="70" aria-label="Heatmap opacity">
+                                <span id="opacityValue">70%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel - Results -->
+                    <div class="results-panel">
+                        <!-- Diagnosis Section -->
+                        <div class="result-section">
+                            <h2>Diagnosis</h2>
+                            <div class="diagnosis-result">
+                                <div class="diagnosis-status">
+                                    <span class="status-label">Cancer Present:</span>
+                                    <span class="status-value positive" id="cancerStatus">Yes</span>
+                                </div>
+                                <div class="confidence-display">
+                                    <span class="confidence-label">Confidence:</span>
+                                    <span class="confidence-value" id="confidenceValue">94.2%</span>
+                                </div>
+                            </div>
+                            <div class="diagnosis-explanation" id="diagnosisExplanation">
+                                Analysis indicates invasive ductal carcinoma with well-defined tumor boundaries. High cellular density and irregular nuclear morphology support malignant classification.
+                            </div>
+                        </div>
+
+                        <!-- Chemo Response Section -->
+                        <div class="result-section">
+                            <h2>Treatment Response Prediction</h2>
+                            <div class="chemo-result">
+                                <div class="response-status">
+                                    <span class="status-label">Chemotherapy Response:</span>
+                                    <span class="response-value likely" id="chemoResponse">Likely Responsive</span>
+                                </div>
+                            </div>
+                            <div class="chemo-explanation" id="chemoExplanation">
+                                Tumor characteristics suggest good response to standard chemotherapy protocols. High proliferation markers and hormone receptor status indicate favorable treatment outcomes.
+                            </div>
+                        </div>
+
+                        <!-- Clinical Trials Section -->
+                        <div class="result-section">
+                            <h2>Matched Clinical Trials</h2>
+                            <div class="trial-filters">
+                                <div class="filter-group">
+                                    <button class="filter-chip active" data-phase="all">All Phases</button>
+                                    <button class="filter-chip" data-phase="1">Phase I</button>
+                                    <button class="filter-chip" data-phase="2">Phase II</button>
+                                    <button class="filter-chip" data-phase="3">Phase III</button>
+                                </div>
+                                <div class="filter-group">
+                                    <button class="filter-chip active" data-status="all">All Status</button>
+                                    <button class="filter-chip" data-status="recruiting">Recruiting</button>
+                                    <button class="filter-chip" data-status="active">Active</button>
+                                </div>
+                            </div>
+                            
+                            <div class="trials-list" id="trialsList">
+                                <!-- Trials will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Challenge Modal -->
+    <div class="modal" id="createChallengeModal" role="dialog" aria-labelledby="challengeModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="challengeModalTitle">Create New Challenge</h2>
+                <button class="modal-close" id="closeChallengeModal" aria-label="Close modal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="challengeForm">
+                    <div class="form-group">
+                        <label for="challengeTitle">Challenge Title</label>
+                        <input type="text" id="challengeTitle" required placeholder="e.g., Breast Cancer Classification Challenge">
+                    </div>
+                    <div class="form-group">
+                        <label for="challengeDescription">Description</label>
+                        <textarea id="challengeDescription" required placeholder="Describe the challenge objectives and requirements..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="challengeDifficulty">Difficulty Level</label>
+                        <select id="challengeDifficulty" required>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                            <option value="Expert">Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelChallenge">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Challenge</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+    <script src="analyzer.js"></script>
+</body>
+</html>
